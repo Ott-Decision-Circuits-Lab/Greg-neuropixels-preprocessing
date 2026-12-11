@@ -295,9 +295,9 @@ def warp_traces(spike_mat, behav_df, interp_d):
 
     event_idx = get_trial_event_indices(interp_d['trial_times_in_reference_to'], behav_df, sps, interp_d['resp_start_align_buffer'])
     # -------------------------------------------------------------------- #
-    if np.sum(event_idx['trial_len_in_bins'] > n_time_bins):
-        print(f"{np.sum(event_idx['trial_len_in_bins'] > n_bins)} trial lengths greater than trace length. Setting to trace length.")
-        event_idx['trial_len_in_bins'][event_idx['trial_len_in_bins'] > n_bins] = n_bins
+    if np.sum(event_idx['trial_end'] > n_time_bins):
+        print(f"{np.sum(event_idx['trial_end'] > n_time_bins)} trial lengths greater than trace length. Setting to trace length.")
+        event_idx['trial_end'][event_idx['trial_end'] > n_time_bins] = n_time_bins
 
     interp_traces = []
     for trial_i in trange(n_trials):
@@ -346,17 +346,17 @@ def interpolate_trial_trace(trial_i, traces, event_idx, interp_lens, pre_center_
     #     event_idx['stim_off'][trial_i] += 1
 
     if not post_response_interval:
-        post_response_interval =  int(0.5 * (event_idx['response_end'][trial_i] - event_idx['response_start'][trial_i]))
+        post_response_interval =  int(0.5 * (event_idx['outcome'][trial_i] - event_idx['choice'][trial_i]))
     # the interpolation frames are delineated by the different events and compose the entire trial
     events_list = [
         0 if pre_center_interval == 'All' else event_idx['center_poke'][trial_i] - pre_center_interval,
         event_idx['center_poke'][trial_i],
-        event_idx['stim_on'][trial_i],
-        event_idx['stim_off'][trial_i],
-        event_idx['response_start'][trial_i],
+        event_idx['stimulus_on'][trial_i],
+        event_idx['stimulus_off'][trial_i],
+        event_idx['choice'][trial_i],
         # event_idx['response_start'][trial_i] + post_response_interval,
-        event_idx['response_end'][trial_i],
-        event_idx['trial_len_in_bins'][trial_i],
+        event_idx['outcome'][trial_i],
+        event_idx['trial_end'][trial_i],
     ]
     assert np.all(np.diff(events_list) >= 0), 'Not all events sequential'
 

@@ -156,7 +156,7 @@ class DataContainer:
             event_idx_dict = trace_utils.get_trial_event_indices(in_reference_to='TrialStart', behav_df=self.choice_df,
                                                                  sps=sps, resp_start_align_buffer=None)
 
-        raise NotImplementedError, 'Use functions in trace_utils instead.  This does not account for event edges.'
+        raise NotImplementedError('Use functions in trace_utils instead.  This does not account for event edges.')
 
         # if trace_type == 'trial_start':
         #     return
